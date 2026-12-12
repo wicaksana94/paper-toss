@@ -28,6 +28,14 @@ const PREVIEW_OPACITY = 0.85;
 // stays calm there. One number, picked once from the screen size: the
 // geometry, the spot list and the per-frame cap all use this same value.
 const WIND_MAX = Math.min(window.innerWidth, window.innerHeight) < 500 ? 60 : 90;
+// wind streaks stay within this many screen pixels above/below the fan.
+// Spot centres use a slightly smaller range so the whole triangle
+// (a few px thick) still fits inside the band.
+const WIND_BAND_PX = 50;
+const WIND_CENTER_PX = 42;
+// Solve the streak's world Y against the same reference the band test
+// uses: the fan group's world position at its current (moving) X.
+// This keeps the band true even while the fan slides between sides.
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -57,10 +65,11 @@ function makeBall() {
 }
 
 export class PaperToss {
-  constructor({ scene, camera, bin, binRimY, binOuterR, binInnerR, binFloorY, cupRadius }) {
+  constructor({ scene, camera, bin, fan, binRimY, binOuterR, binInnerR, binFloorY, cupRadius }) {
     this.scene = scene;
     this.camera = camera;
     this.binObj = bin;
+    this.fanObj = fan || null;
     this.rimY = binRimY;
     this.outerR = binOuterR;
     this.innerR = binInnerR;
@@ -260,12 +269,17 @@ export class PaperToss {
   // triangles = 60 vertices per frame update, one draw call: negligible
   // even on a weak phone GPU.
   initWind() {
+    this._windTmp = new THREE.Vector3();
+    this._fanTmp = new THREE.Vector3();
     this.windSpots = [];
     for (let i = 0; i < WIND_MAX; i++) {
+      const y = 0.95 + Math.random() * 2.3;
       this.windSpots.push({
         x: -5.2 + Math.random() * 10.4,
-        y: 0.95 + Math.random() * 2.3,
+        y,
+        ry: y,
         z: -3.8 + Math.random() * 5.4,
+        dy: (Math.random() * 2 - 1) * WIND_CENTER_PX,
         jitter: 0.6 + Math.random() * 0.8,
       });
     }
@@ -288,6 +302,12 @@ export class PaperToss {
     this.scene.add(this.windLines);
   }
 
+  // screen Y in pixels for a world point
+  screenY(x, y, z) {
+    const v = this._windTmp.set(x, y, z).project(this.camera);
+    return (1 - (v.y * 0.5 + 0.5)) * window.innerHeight;
+  }
+
   updateWind(dt) {
     const strength = Math.abs(this.wind);
     // plain proportional count: no threshold or minimum cases to tune.
@@ -301,18 +321,57 @@ export class PaperToss {
     const speed = 0.7 + strength * 4.5;
     const len = 0.2 + strength * 0.65;
     const half = 0.02;
+    // fan centre on screen: every streak keeps its centre within
+    // WIND_BAND_PX of this line by solving its world Y each frame.
+    this.camera.updateMatrixWorld();
+    if (this.fanObj) this.fanObj.getWorldPosition(this._fanTmp);
+    else this._fanTmp.set(1.7, 0, -2.3);
+    const fanSy = this.screenY(this._fanTmp.x, this._fanTmp.y, this._fanTmp.z);
     const arr = this.windLines.geometry.attributes.position.array;
     for (let i = 0; i < count; i++) {
       const s = this.windSpots[i];
       s.x += dir * speed * dt;
       if (s.x > 5.4) s.x = -5.4;
       else if (s.x < -5.4) s.x = 5.4;
+    // solve world Y so the streak sits at fanSy + s.dy on screen.
+    // Two Newton steps from last frame's Y converge well: screen Y
+    // moves almost linearly over the small Y range involved. If the
+    // target is unreachable at this depth, the streak snaps to the
+    // band edge instead of getting stuck outside it.
+    const want = fanSy + s.dy;
+    let ry = s.ry;
+    for (let k = 0; k < 2; k++) {
+      const sy = this.screenY(s.x, ry, s.z);
+      const err = want - sy;
+      if (Math.abs(err) < 0.5) break;
+      const ds = (this.screenY(s.x, ry + 0.25, s.z) - sy) / 0.25;
+      if (Math.abs(ds) < 1e-3) break;
+      ry = Math.max(0, ry + err / ds);
+    }
+    const got = this.screenY(s.x, ry, s.z);
+    if (Math.abs(got - fanSy) > WIND_BAND_PX) {
+      // unreachable target: clamp ry to whichever band edge is closer
+      // on screen, solved by bisection between the last frame's Y and
+      // the nearest floor/ceiling.
+      const target = clamp(want, fanSy - WIND_BAND_PX, fanSy + WIND_BAND_PX);
+      let lo = Math.min(ry, s.ry), hi = Math.max(ry, s.ry);
+      // ensure the bracket spans the target; expand hi once if needed
+      if ((this.screenY(s.x, lo, s.z) - target) * (this.screenY(s.x, hi, s.z) - target) > 0) hi = lo + 4;
+      for (let k = 0; k < 14; k++) {
+        const mid = (lo + hi) / 2;
+        const sm = this.screenY(s.x, mid, s.z);
+        if ((sm - target) * (this.screenY(s.x, lo, s.z) - target) <= 0) hi = mid;
+        else lo = mid;
+      }
+      ry = (lo + hi) / 2;
+    }
+    s.ry = ry;
       const tail = s.x - dir * len * s.jitter;
       const o = i * 9;
       // head top, head bottom, tail point
-      arr[o] = s.x; arr[o + 1] = s.y + half; arr[o + 2] = s.z;
-      arr[o + 3] = s.x; arr[o + 4] = s.y - half; arr[o + 5] = s.z;
-      arr[o + 6] = tail; arr[o + 7] = s.y; arr[o + 8] = s.z;
+      arr[o] = s.x; arr[o + 1] = ry + half; arr[o + 2] = s.z;
+      arr[o + 3] = s.x; arr[o + 4] = ry - half; arr[o + 5] = s.z;
+      arr[o + 6] = tail; arr[o + 7] = ry; arr[o + 8] = s.z;
     }
     this.windLines.geometry.attributes.position.needsUpdate = true;
   }

@@ -62,6 +62,7 @@ const game = new PaperToss({
   scene,
   camera,
   bin: room.bin,
+  fan: room.fan,
   binRimY: room.binRimY,
   binOuterR: room.binOuterR,
   binInnerR: room.binInnerR,
