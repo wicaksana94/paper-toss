@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { sound } from './sound.js';
 
 const G = 9.81;
 const START = new THREE.Vector3(0, 1.25, 3.7);
@@ -492,6 +493,7 @@ export class PaperToss {
     const blocked = (t) => t && t.closest && t.closest('button, a, .panel, .over');
 
     window.addEventListener('pointerdown', (e) => {
+      sound.unlock();
       if (blocked(e.target)) return;
       if (this.phase !== 'aim' || !e.isPrimary) return;
       this.dragging = true;
@@ -546,6 +548,7 @@ export class PaperToss {
     this.restTime = 0;
     this.thrown = true;
     this.ui.hint.classList.add('hide');
+    sound.throwBall();
   }
 
   // ---------------- physics ----------------
@@ -617,7 +620,9 @@ export class PaperToss {
 
   // one physics step on a plain {p, v, inside} state. Returns event flags:
   // 1 entered the basket, 2 brushed its inner wall, 4 hit its bottom hard,
-  // 8 touched its bottom. Live play (substep) and predictHideAt share this.
+  // 8 touched its bottom, 16 clipped the rim, 32 bounced on the floor,
+  // 64 hit a wall, 128 bounced hard on the floor. Flags only drive sound
+  // and wobble in substep; predictHideAt ignores everything except 8.
   stepBall(s, h) {
     const pos = s.p;
     const vel = s.v;
@@ -690,7 +695,7 @@ export class PaperToss {
         vel.x = (cd ? cx / cd : 0) * 1.1;
         vel.z = (cd ? cz / cd : 0) * 1.1;
         pos.y = this.rimY + 0.02;
-        return 0;
+        return 16;
       }
     }
 
@@ -702,12 +707,16 @@ export class PaperToss {
       pos.z = b.z + nz * (this.outerR + 0.03);
       vel.x = nx * Math.abs(vel.x) * 0.45;
       vel.z = nz * Math.abs(vel.z) * 0.45;
+      ev |= 64;
     }
 
     // floor
     if (pos.y - R < 0) {
       pos.y = R;
-      if (vel.y < 0) vel.y = -vel.y * 0.42;
+      if (vel.y < 0) {
+        ev |= vel.y < -1.2 ? 128 : 32;
+        vel.y = -vel.y * 0.42;
+      }
       vel.x *= 0.7;
       vel.z *= 0.7;
     }
@@ -716,14 +725,17 @@ export class PaperToss {
     if (pos.x < -6.2 + R) {
       pos.x = -6.2 + R;
       vel.x = Math.abs(vel.x) * 0.4;
+      ev |= 64;
     }
     if (pos.x > 6.2 - R) {
       pos.x = 6.2 - R;
       vel.x = -Math.abs(vel.x) * 0.4;
+      ev |= 64;
     }
     if (pos.z < -5.2 + R) {
       pos.z = -5.2 + R;
       vel.z = Math.abs(vel.z) * 0.4;
+      ev |= 64;
     }
     return ev;
   }
@@ -733,8 +745,12 @@ export class PaperToss {
     const ev = this.stepBall(s, h);
     this.inBasket = s.inside;
     if (ev & 1) this.onScore();
-    if (ev & 2) this.wobble(0.015);
-    if (ev & 4) this.wobble(0.045);
+    if (ev & 2) { this.wobble(0.015); sound.wall(); }
+    if (ev & 4) { this.wobble(0.045); sound.bounce(true); }
+    if (ev & 16) sound.rim();
+    if (ev & 32) sound.bounce(false);
+    if (ev & 64) sound.wall();
+    if (ev & 128) sound.bounce(true);
   }
 
   wobble(amount) {
@@ -781,6 +797,7 @@ export class PaperToss {
     }
     this.level = Math.min(this.level + 1, 24);
     this.toast('+3');
+    sound.score();
     this.renderUI();
   }
 
@@ -799,6 +816,7 @@ export class PaperToss {
     if (this.phase !== 'fly') return;
     this.phase = 'missed';
     this.resetTrail();
+    sound.miss();
     this.lives -= 1;
     this.renderUI();
     setTimeout(() => {
@@ -814,12 +832,14 @@ export class PaperToss {
 
   gameOver() {
     this.phase = 'over';
+    sound.gameOver();
     this.ui.finalScore.textContent = this.score;
     this.ui.finalBest.textContent = this.best;
     this.ui.overPanel.classList.remove('hidden');
   }
 
   restart() {
+    sound.click();
     this.ui.overPanel.classList.add('hidden');
     this.level = 0;
     this.score = 0;

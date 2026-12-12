@@ -257,6 +257,32 @@ canvas#scene {
   transform: translateY(2px);
 }
 
+/* ---------- sound toggle ---------- */
+.sound {
+  pointer-events: auto;
+  position: absolute;
+  left: calc(2.6% + clamp(46px, 5vw, 72px));
+  bottom: 4%;
+  width: clamp(38px, 5vw, 64px);
+  height: clamp(38px, 5vw, 64px);
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  box-shadow: 0 4px 0 rgba(20, 52, 59, 0.4);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  color: var(--teal);
+}
+.sound svg {
+  width: 62%;
+  height: 62%;
+}
+.sound:active {
+  transform: translateY(2px);
+}
+
 /* ---------- panels ---------- */
 .panel,
 .over {

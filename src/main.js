@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { buildRoom } from './room.js';
 import { PaperToss } from './game.js';
+import { sound } from './sound.js';
 
 const canvas = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -73,10 +74,27 @@ const game = new PaperToss({
 // ui buttons
 document.getElementById('playAgain').addEventListener('click', () => game.restart());
 document.getElementById('gearBtn').addEventListener('click', () => {
+  sound.click();
   document.getElementById('helpPanel').classList.toggle('hidden');
 });
 document.getElementById('closeHelp').addEventListener('click', () => {
+  sound.click();
   document.getElementById('helpPanel').classList.add('hidden');
+});
+
+// sound toggle: icon and stored choice stay in sync
+const soundBtn = document.getElementById('soundBtn');
+const soundOnIcon = document.getElementById('soundOnIcon');
+const soundOffIcon = document.getElementById('soundOffIcon');
+function syncSoundIcon() {
+  soundOnIcon.classList.toggle('hidden', sound.muted);
+  soundOffIcon.classList.toggle('hidden', !sound.muted);
+}
+syncSoundIcon();
+soundBtn.addEventListener('click', () => {
+  sound.toggleMute();
+  syncSoundIcon();
+  if (!sound.muted) sound.click();
 });
 
 window.addEventListener('resize', fitView);
@@ -93,6 +111,7 @@ function tick() {
   game.spin(dt);
   const w = game.wind;
   if (w !== 0) fanSide = w > 0 ? -1 : 1;
+  sound.setWind(Math.abs(w));
   const targetX = fanSide * FAN_X;
   room.fan.position.x += (targetX - room.fan.position.x) * Math.min(1, dt * 4);
   room.fan.rotation.y = -0.65 * fanSide;
