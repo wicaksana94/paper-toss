@@ -193,6 +193,192 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "OHs0w",
+          "x": 470,
+          "y": 0,
+          "name": "App Icon Design",
+          "clip": true,
+          "width": 512,
+          "height": 512,
+          "fill": "#fdf6e6",
+          "cornerRadius": 96,
+          "layout": "none",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "Tezyd",
+              "x": 118,
+              "y": 386,
+              "name": "Paper Ball Shadow",
+              "opacity": 0.18,
+              "fill": "#14343b",
+              "width": 84,
+              "height": 20
+            },
+            {
+              "type": "ellipse",
+              "id": "SUKob",
+              "x": 124,
+              "y": 300,
+              "name": "Paper Ball",
+              "fill": "#ffffff",
+              "width": 72,
+              "height": 58,
+              "stroke": "#14343b",
+              "strokeWidth": 7
+            },
+            {
+              "type": "ellipse",
+              "id": "y9orI",
+              "x": 151,
+              "y": 298,
+              "name": "Paper Ball Fold B",
+              "rotation": -28,
+              "fill": "#ffffff",
+              "width": 26,
+              "height": 68,
+              "stroke": "#14343b",
+              "strokeWidth": 4
+            },
+            {
+              "type": "path",
+              "id": "hKVQs",
+              "x": 296,
+              "y": 330,
+              "name": "Basket Body",
+              "geometry": "M296 330l172 0-22 104-128 0z",
+              "viewBox": [
+                296,
+                330,
+                172,
+                104
+              ],
+              "fill": "#2b8b8b",
+              "width": 172,
+              "height": 104,
+              "stroke": "#14343b",
+              "strokeWidth": 7,
+              "strokeLinejoin": "round"
+            },
+            {
+              "type": "ellipse",
+              "id": "D6M0D",
+              "x": 288,
+              "y": 306,
+              "name": "Basket Rim",
+              "fill": "#1f6d70",
+              "width": 188,
+              "height": 46,
+              "stroke": "#14343b",
+              "strokeWidth": 7
+            },
+            {
+              "type": "ellipse",
+              "id": "qQqn0",
+              "x": 308,
+              "y": 318,
+              "name": "Basket Opening",
+              "fill": "#14343b",
+              "width": 148,
+              "height": 26
+            },
+            {
+              "type": "path",
+              "id": "wtCRE",
+              "x": 360,
+              "y": 344,
+              "name": "Basket Stripe 1",
+              "opacity": 0.55,
+              "geometry": "M4 0l4 72-8 0z",
+              "viewBox": [
+                0,
+                0,
+                8,
+                72
+              ],
+              "fill": "#ffffff",
+              "width": 8,
+              "height": 72
+            },
+            {
+              "type": "path",
+              "id": "wqfpC",
+              "x": 404,
+              "y": 344,
+              "name": "Basket Stripe 2",
+              "opacity": 0.55,
+              "geometry": "M4 0l4 72-8 0z",
+              "viewBox": [
+                0,
+                0,
+                8,
+                72
+              ],
+              "fill": "#ffffff",
+              "width": 8,
+              "height": 72
+            },
+            {
+              "type": "path",
+              "id": "R31sIk",
+              "x": 160,
+              "y": 120,
+              "name": "Flight Arc",
+              "geometry": "M160 300q112-172 224-2",
+              "viewBox": [
+                160,
+                120,
+                224,
+                190
+              ],
+              "width": 224,
+              "height": 190,
+              "stroke": "#2b8b8b",
+              "strokeWidth": 11,
+              "strokeLinecap": "round"
+            },
+            {
+              "type": "path",
+              "id": "mn6d6",
+              "x": 140,
+              "y": 322,
+              "name": "Paper Ball Fold A",
+              "geometry": "M140 322q22 26 44 4",
+              "viewBox": [
+                140,
+                322,
+                44,
+                26
+              ],
+              "width": 44,
+              "height": 26,
+              "stroke": "#14343b",
+              "strokeWidth": 4,
+              "strokeLinecap": "round"
+            },
+            {
+              "type": "path",
+              "id": "JISGk",
+              "x": 146,
+              "y": 330,
+              "name": "Paper Ball Fold B",
+              "geometry": "M152 360q14-20 28-28",
+              "viewBox": [
+                146,
+                330,
+                34,
+                30
+              ],
+              "width": 34,
+              "height": 30,
+              "stroke": "#14343b",
+              "strokeWidth": 4,
+              "strokeLinecap": "round"
+            }
+          ]
         }
       ]
     }
