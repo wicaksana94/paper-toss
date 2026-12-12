@@ -442,3 +442,22 @@ canvas#scene {
 .over-best b {
   color: var(--teal-dark);
 }
+.menu-back {
+  display: block;
+  margin: 12px auto 0;
+  background: #fff;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 10px 28px;
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: clamp(13px, 1.6vw, 17px);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(20, 52, 59, 0.35);
+}
+.menu-back:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 rgba(20, 52, 59, 0.35);
+}

@@ -883,6 +883,26 @@ export class PaperToss {
     this.renderUI();
   }
 
+  // back to the main menu with a fresh run staged behind it: same reset
+  // as restart(), but phase stays 'menu' (resetBall sets 'aim', so it is
+  // overridden after). The room theme and saved pick are kept, so the
+  // player can tap the other room right away.
+  toMenu() {
+    this.ui.overPanel.classList.add('hidden');
+    this.level = 0;
+    if (this.onRoomChange) this.onRoomChange(this.roomIndex);
+    this.score = 0;
+    this.coins = 0;
+    this.lives = 3;
+    this.thrown = false;
+    this.ui.hint.classList.remove('hide');
+    this.placeBin();
+    this.randomWind();
+    this.resetBall();
+    this.phase = 'menu';
+    this.renderUI();
+  }
+
   // ---------------- ui ----------------
   toast(text) {
     const el = this.ui.toast;

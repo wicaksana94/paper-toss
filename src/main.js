@@ -99,6 +99,15 @@ applyRoomTheme(game.roomIndex);
 
 // ui buttons
 document.getElementById('playAgain').addEventListener('click', () => game.restart());
+// game over -> main menu: fresh run staged behind the menu, best refreshed
+// so the pill shows the latest score, then pick a room to play again.
+document.getElementById('menuBtn').addEventListener('click', () => {
+  sound.click();
+  game.toMenu();
+  document.getElementById('menuBest').textContent = game.best;
+  syncRoomBtns();
+  document.getElementById('ui').classList.add('menu-open');
+});
 document.getElementById('gearBtn').addEventListener('click', () => {
   sound.click();
   document.getElementById('helpPanel').classList.toggle('hidden');
