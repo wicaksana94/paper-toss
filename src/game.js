@@ -39,11 +39,10 @@ const WIND_CENTER_PX = 42;
 // This keeps the band true even while the fan slides between sides.
 // The head (cage), not the whole fan group: the group sits on the floor,
 // so anchoring to it put the streaks below the fan head.
-// Rooms: 5 filled dots (level 5) opens the next room theme, and the
-// dots start over in that room. `level` keeps counting up for the bin
-// distance and wind strength; `roomIndex` picks the theme and label.
+// Rooms: OFFICE and BEACH only. The menu picks the room for the whole
+// run; `level` keeps counting up for bin distance and wind strength,
+// and 5 dots fill and repeat as a small progress marker.
 const ROOM_NAMES = ['OFFICE', 'BEACH'];
-const roomForLevel = (level) => Math.min(Math.floor(level / 5), ROOM_NAMES.length - 1);
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -106,11 +105,11 @@ export class PaperToss {
     this.best = Number(localStorage.getItem('papertoss-best') || 0);
     this.wind = 0;
     this.onRoomChange = onRoomChange || null;
-    // explicit pick (menu OFFICE/BEACH buttons) wins over the level rooms:
-    // once set externally, scoring no longer switches the theme.
+    // the menu is the start screen, every launch waits for a room tap;
+    // the picked room is always saved, so a reopen shows it selected in
+    // the menu but never skips the menu.
     const savedRoom = Number(localStorage.getItem('papertoss-room') || -1);
-    this.roomLocked = savedRoom >= 0 && savedRoom < ROOM_NAMES.length;
-    this.roomIndex = this.roomLocked ? savedRoom : 0;
+    this.roomIndex = savedRoom >= 0 && savedRoom < ROOM_NAMES.length ? savedRoom : 0;
     this.flyTime = 0;
     this.restTime = 0;
     this.dragging = false;
@@ -157,7 +156,6 @@ export class PaperToss {
 
   setRoom(index) {
     this.roomIndex = Math.max(0, Math.min(index, ROOM_NAMES.length - 1));
-    this.roomLocked = true;
     localStorage.setItem('papertoss-room', String(this.roomIndex));
     if (this.onRoomChange) this.onRoomChange(this.roomIndex);
     this.renderUI();
@@ -825,14 +823,9 @@ export class PaperToss {
       localStorage.setItem('papertoss-best', String(this.best));
     }
     this.level = Math.min(this.level + 1, 24);
-    const nextRoom = this.roomLocked ? this.roomIndex : roomForLevel(this.level);
-    if (nextRoom !== this.roomIndex) {
-      this.roomIndex = nextRoom;
-      if (this.onRoomChange) this.onRoomChange(this.roomIndex);
-      this.toast(`${ROOM_NAMES[this.roomIndex]}!`);
-    } else {
-      this.toast('+3');
-    }
+    // the room never changes mid-match: the menu pick is the room for the
+    // whole run, and the saved choice only feeds the menu highlight.
+    this.toast('+3');
     sound.score();
     this.renderUI();
   }
@@ -878,7 +871,6 @@ export class PaperToss {
     sound.click();
     this.ui.overPanel.classList.add('hidden');
     this.level = 0;
-    if (!this.roomLocked) this.roomIndex = 0;
     if (this.onRoomChange) this.onRoomChange(this.roomIndex);
     this.score = 0;
     this.coins = 0;

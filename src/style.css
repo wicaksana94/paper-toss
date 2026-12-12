@@ -376,33 +376,24 @@ canvas#scene {
 }
 .room-btn {
   flex: 1;
-  background: #fff;
-  color: var(--ink);
-  border: 3px solid var(--ink);
+  background: var(--teal);
+  color: #fff;
+  border: 3px solid var(--teal-dark);
   border-radius: 999px;
-  padding: 9px 12px;
+  box-shadow: 0 5px 0 var(--teal-dark);
+  padding: 15px 12px;
   font-family: var(--font);
   font-weight: 800;
-  font-size: clamp(13px, 3.8vw, 16px);
+  font-size: clamp(16px, 4.5vw, 20px);
   letter-spacing: 0.06em;
   cursor: pointer;
 }
-.room-btn.on {
-  background: var(--teal);
-  color: #fff;
-  border-color: var(--teal-dark);
-  box-shadow: 0 4px 0 var(--teal-dark);
-}
-.room-btn:active { transform: translateY(2px); }
-.menu-play {
-  margin-top: 0;
-  width: 100%;
-  padding: 15px 28px;
-  font-size: clamp(19px, 5.2vw, 24px);
-}
-.menu-play:active {
-  transform: translateY(2px);
-  box-shadow: 0 3px 0 var(--teal-dark);
+.room-btn:active { transform: translateY(2px); box-shadow: 0 3px 0 var(--teal-dark); }
+.room-btn.off {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 5px 0 rgba(20, 52, 59, 0.35);
 }
 .menu-hint {
   margin: 0;
