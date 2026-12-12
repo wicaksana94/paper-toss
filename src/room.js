@@ -373,15 +373,17 @@ export function buildRoom(scene) {
     btn.position.set(-0.07 + i * 0.07, 0.09, 0.16);
     fan.add(btn);
   }
-  // stem
-  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.55, 8), mat(fanGreen));
-  stem.position.y = 0.42;
+  // stem: long enough that the top of the cage is twice the basket height.
+  // Basket: rim centre 0.93 + tube 0.05 = 0.98 tall, so the target is 1.96.
+  // Cage top = cageY + rim radius 0.36 + tube 0.02, hence cageY = 1.58.
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 1.42, 8), mat(fanGreen));
+  stem.position.y = 0.81;
   stem.castShadow = true;
   fan.add(stem);
   // head: motor housing behind the blades, cage rings + spokes in front.
   // `fanRotor` is the spinning part; the white cage frame around it stays still.
   const cage = new THREE.Group();
-  cage.position.set(0, 0.82, 0);
+  cage.position.set(0, 1.58, 0);
   cage.rotation.y = 0;
   fan.add(cage);
   const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.24, 10), mat(fanDark));
