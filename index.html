@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+    <title>Paper Toss — Office</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div id="ui">
+      <!-- top left -->
+      <div class="wind">
+        <div class="label">WIND</div>
+        <div class="wind-row">
+          <svg class="wind-arrow" id="windArrow" viewBox="0 0 64 32" aria-hidden="true">
+            <path d="M56 16H14M14 16l12 -10M14 16l12 10" />
+          </svg>
+          <div class="wind-value" id="windVal">0.15</div>
+        </div>
+      </div>
+
+      <!-- left -->
+      <div class="score">
+        <div class="label">SCORE</div>
+        <div class="score-badge" id="scoreVal">0</div>
+      </div>
+
+      <!-- top right -->
+      <div class="top-right">
+        <div class="coin-row"><span class="coin"></span><span id="coinVal">0</span></div>
+        <div class="best-row">BEST <span id="bestVal">0</span></div>
+        <div class="retry-row">RETRY <span class="heart"></span><span id="lifeVal">3</span></div>
+        <div class="level-row">
+          <span class="level-name">OFFICE</span>
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
+
+      <div class="power"><div class="power-fill" id="powerFill"></div></div>
+
+      <div class="hint" id="hint">Drag up to throw</div>
+      <div class="toast" id="toast"></div>
+
+      <button class="gear" id="gearBtn" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4 1.7 1.7 0 0 0-1.6 0Z" />
+        </svg>
+      </button>
+
+      <div class="panel hidden" id="helpPanel">
+        <h2>HOW TO PLAY</h2>
+        <p>Drag up on the screen and let go. A longer drag gives a stronger throw.</p>
+        <p>Drag more to the side to aim left or right. Wind pushes the ball.</p>
+        <a class="close" id="closeHelp">GOT IT</a>
+      </div>
+
+      <div class="over hidden" id="overPanel">
+        <h1>GAME OVER</h1>
+        <div class="over-score">SCORE <b id="finalScore">0</b></div>
+        <div class="over-best">BEST <b id="finalBest">0</b></div>
+        <button class="play" id="playAgain">PLAY AGAIN</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
