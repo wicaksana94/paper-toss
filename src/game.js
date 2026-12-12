@@ -35,8 +35,10 @@ const WIND_MAX = Math.min(window.innerWidth, window.innerHeight) < 500 ? 60 : 90
 const WIND_BAND_PX = 50;
 const WIND_CENTER_PX = 42;
 // Solve the streak's world Y against the same reference the band test
-// uses: the fan group's world position at its current (moving) X.
+// uses: the fan head group's world position at its current (moving) X.
 // This keeps the band true even while the fan slides between sides.
+// The head (cage), not the whole fan group: the group sits on the floor,
+// so anchoring to it put the streaks below the fan head.
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -70,7 +72,7 @@ export class PaperToss {
     this.scene = scene;
     this.camera = camera;
     this.binObj = bin;
-    this.fanObj = fan || null;
+    this.fanHeadObj = fan || null;
     this.rimY = binRimY;
     this.outerR = binOuterR;
     this.innerR = binInnerR;
@@ -322,11 +324,11 @@ export class PaperToss {
     const speed = 0.7 + strength * 4.5;
     const len = 0.2 + strength * 0.65;
     const half = 0.02;
-    // fan centre on screen: every streak keeps its centre within
+    // fan head centre on screen: every streak keeps its centre within
     // WIND_BAND_PX of this line by solving its world Y each frame.
     this.camera.updateMatrixWorld();
-    if (this.fanObj) this.fanObj.getWorldPosition(this._fanTmp);
-    else this._fanTmp.set(1.7, 0, -2.3);
+    if (this.fanHeadObj) this.fanHeadObj.getWorldPosition(this._fanTmp);
+    else this._fanTmp.set(1.7, 1.58, -2.3);
     const fanSy = this.screenY(this._fanTmp.x, this._fanTmp.y, this._fanTmp.z);
     const arr = this.windLines.geometry.attributes.position.array;
     for (let i = 0; i < count; i++) {

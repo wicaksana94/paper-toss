@@ -63,7 +63,9 @@ const game = new PaperToss({
   scene,
   camera,
   bin: room.bin,
-  fan: room.fan,
+  // wind streaks anchor to the fan head (cage), not the fan group at the
+  // floor, so they stay around the blades now that the head is high up.
+  fan: room.fanCage,
   binRimY: room.binRimY,
   binOuterR: room.binOuterR,
   binInnerR: room.binInnerR,
