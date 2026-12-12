@@ -106,7 +106,11 @@ export class PaperToss {
     this.best = Number(localStorage.getItem('papertoss-best') || 0);
     this.wind = 0;
     this.onRoomChange = onRoomChange || null;
-    this.roomIndex = 0;
+    // explicit pick (menu OFFICE/BEACH buttons) wins over the level rooms:
+    // once set externally, scoring no longer switches the theme.
+    const savedRoom = Number(localStorage.getItem('papertoss-room') || -1);
+    this.roomLocked = savedRoom >= 0 && savedRoom < ROOM_NAMES.length;
+    this.roomIndex = this.roomLocked ? savedRoom : 0;
     this.flyTime = 0;
     this.restTime = 0;
     this.dragging = false;
@@ -148,6 +152,14 @@ export class PaperToss {
   startPlay() {
     if (this.phase !== 'menu') return;
     this.phase = 'aim';
+    this.renderUI();
+  }
+
+  setRoom(index) {
+    this.roomIndex = Math.max(0, Math.min(index, ROOM_NAMES.length - 1));
+    this.roomLocked = true;
+    localStorage.setItem('papertoss-room', String(this.roomIndex));
+    if (this.onRoomChange) this.onRoomChange(this.roomIndex);
     this.renderUI();
   }
 
@@ -813,7 +825,7 @@ export class PaperToss {
       localStorage.setItem('papertoss-best', String(this.best));
     }
     this.level = Math.min(this.level + 1, 24);
-    const nextRoom = roomForLevel(this.level);
+    const nextRoom = this.roomLocked ? this.roomIndex : roomForLevel(this.level);
     if (nextRoom !== this.roomIndex) {
       this.roomIndex = nextRoom;
       if (this.onRoomChange) this.onRoomChange(this.roomIndex);
@@ -866,8 +878,8 @@ export class PaperToss {
     sound.click();
     this.ui.overPanel.classList.add('hidden');
     this.level = 0;
-    this.roomIndex = 0;
-    if (this.onRoomChange) this.onRoomChange(0);
+    if (!this.roomLocked) this.roomIndex = 0;
+    if (this.onRoomChange) this.onRoomChange(this.roomIndex);
     this.score = 0;
     this.coins = 0;
     this.lives = 3;

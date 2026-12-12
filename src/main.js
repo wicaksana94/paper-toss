@@ -84,6 +84,17 @@ const game = new PaperToss({
 
 // main menu: PLAY starts the match and reveals the HUD
 document.getElementById('menuBest').textContent = game.best;
+// room pick: two buttons, the saved choice is applied before PLAY
+const roomBtns = [...document.querySelectorAll('.room-btn')];
+const syncRoomBtns = () => roomBtns.forEach((b) => b.classList.toggle('on', Number(b.dataset.room) === game.roomIndex));
+roomBtns.forEach((b) => b.addEventListener('click', () => {
+  sound.unlock();
+  sound.click();
+  game.setRoom(Number(b.dataset.room));
+  syncRoomBtns();
+}));
+syncRoomBtns();
+applyRoomTheme(game.roomIndex);
 document.getElementById('playBtn').addEventListener('click', () => {
   sound.unlock();
   sound.click();

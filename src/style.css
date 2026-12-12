@@ -369,6 +369,31 @@ canvas#scene {
   color: #fff;
   font-size: clamp(17px, 4.6vw, 21px);
 }
+.menu-rooms {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+.room-btn {
+  flex: 1;
+  background: #fff;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 9px 12px;
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: clamp(13px, 3.8vw, 16px);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.room-btn.on {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal-dark);
+  box-shadow: 0 4px 0 var(--teal-dark);
+}
+.room-btn:active { transform: translateY(2px); }
 .menu-play {
   margin-top: 0;
   width: 100%;
