@@ -97,7 +97,8 @@ export class PaperToss {
     this.prev = new THREE.Vector3();
     this.tmpVel = new THREE.Vector3();
     this.tmpPos = new THREE.Vector3();
-    this.phase = 'aim';
+    // starts on the main menu: no dragging until startPlay()
+    this.phase = 'menu';
     this.level = 0;
     this.score = 0;
     this.coins = 0;
@@ -144,6 +145,12 @@ export class PaperToss {
   }
 
   // ---------------- setup ----------------
+  startPlay() {
+    if (this.phase !== 'menu') return;
+    this.phase = 'aim';
+    this.renderUI();
+  }
+
   placeBin() {
     const spread = Math.min(0.3 + this.level * 0.24, 1.5);
     const x = (Math.random() * 2 - 1) * spread;
@@ -500,7 +507,7 @@ export class PaperToss {
 
   // ---------------- input ----------------
   bindInput() {
-    const blocked = (t) => t && t.closest && t.closest('button, a, .panel, .over');
+    const blocked = (t) => t && t.closest && t.closest('button, a, .panel, .over, .menu');
 
     window.addEventListener('pointerdown', (e) => {
       sound.unlock();

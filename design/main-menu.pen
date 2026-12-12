@@ -1,0 +1,201 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "Iyeio",
+          "x": 0,
+          "y": 0,
+          "name": "Main Menu Screen",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "#fdf6e6",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "n2PY7",
+              "x": 0,
+              "y": 0,
+              "name": "Background Wall",
+              "fill": "#dcefe8",
+              "width": 390,
+              "height": 540
+            },
+            {
+              "type": "rectangle",
+              "id": "moHyN",
+              "x": 0,
+              "y": 540,
+              "name": "Background Floor",
+              "fill": "#e9d6ae",
+              "width": 390,
+              "height": 304
+            },
+            {
+              "type": "ellipse",
+              "id": "Zmoi6",
+              "x": -46,
+              "y": 54,
+              "name": "Faint Fan",
+              "opacity": 0.55,
+              "fill": "#ffffff",
+              "width": 150,
+              "height": 150
+            },
+            {
+              "type": "ellipse",
+              "id": "OIAyC",
+              "x": 16,
+              "y": 116,
+              "name": "Faint Fan Center",
+              "opacity": 0.35,
+              "fill": "#2b8b8b",
+              "width": 26,
+              "height": 26
+            },
+            {
+              "type": "ellipse",
+              "id": "PbdfQ",
+              "x": 105,
+              "y": 664,
+              "name": "Faint Bin",
+              "opacity": 0.28,
+              "fill": "#2b8b8b",
+              "width": 180,
+              "height": 48
+            },
+            {
+              "type": "ellipse",
+              "id": "kgCEK",
+              "x": 122,
+              "y": 676,
+              "name": "Faint Bin Opening",
+              "opacity": 0.35,
+              "fill": "#1f6d70",
+              "width": 146,
+              "height": 26
+            },
+            {
+              "type": "frame",
+              "id": "b3UbG",
+              "x": 35,
+              "y": 172,
+              "name": "Menu Card",
+              "width": 320,
+              "fill": "#fdf6e6",
+              "cornerRadius": 28,
+              "stroke": "#ffffff",
+              "strokeWidth": 6,
+              "layout": "vertical",
+              "gap": 18,
+              "padding": 30,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "lr6fL",
+                  "name": "Gold Ball",
+                  "fill": "#f5b93b",
+                  "width": 20,
+                  "height": 20,
+                  "stroke": "#14343b",
+                  "strokeWidth": 3
+                },
+                {
+                  "type": "text",
+                  "id": "rKZ19",
+                  "name": "Game Title",
+                  "fill": "#14343b",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "PAPER TOSS",
+                  "textAlign": "center",
+                  "fontFamily": "Inter",
+                  "fontSize": 42,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "frame",
+                  "id": "qqKSg",
+                  "name": "Best Pill",
+                  "fill": "#14343b",
+                  "cornerRadius": 999,
+                  "gap": 10,
+                  "padding": 10,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "R6nFV",
+                      "name": "Best Label",
+                      "fill": "#f5b93b",
+                      "content": "BEST",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "text",
+                      "id": "CaNuB",
+                      "name": "Best Value",
+                      "fill": "#ffffff",
+                      "content": "12",
+                      "fontFamily": "Inter",
+                      "fontSize": 20,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "dBuq9",
+                  "name": "Play Button",
+                  "width": "fill_container",
+                  "height": 62,
+                  "fill": "#2b8b8b",
+                  "cornerRadius": 999,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "NQzsq",
+                      "name": "Play Label",
+                      "fill": "#ffffff",
+                      "content": "PLAY",
+                      "fontFamily": "Inter",
+                      "fontSize": 23,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "w1if9y",
+                  "name": "How To Hint",
+                  "fill": "#5a6d6d",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Drag up to throw the ball into the bin",
+                  "textAlign": "center",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "bold"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fileToken": "9165ed29-6992-4750-afb5-47dfa136b571"
+}

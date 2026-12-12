@@ -9,7 +9,7 @@
   <body>
     <canvas id="scene"></canvas>
 
-    <div id="ui">
+    <div id="ui" class="menu-open">
       <!-- top left -->
       <div class="wind">
         <div class="label">WIND</div>
@@ -60,6 +60,16 @@
           <path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
         </svg>
       </button>
+
+      <div class="menu" id="menuPanel">
+        <div class="menu-card">
+          <div class="menu-ball" aria-hidden="true"></div>
+          <h1 class="menu-title">PAPER TOSS</h1>
+          <div class="menu-best">BEST <b id="menuBest">0</b></div>
+          <button class="play menu-play" id="playBtn">PLAY</button>
+          <p class="menu-hint">Drag up to throw into the bin</p>
+        </div>
+      </div>
 
       <div class="panel hidden" id="helpPanel">
         <h2>HOW TO PLAY</h2>

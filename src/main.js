@@ -82,6 +82,15 @@ const game = new PaperToss({
   onRoomChange: (index) => applyRoomTheme(index),
 });
 
+// main menu: PLAY starts the match and reveals the HUD
+document.getElementById('menuBest').textContent = game.best;
+document.getElementById('playBtn').addEventListener('click', () => {
+  sound.unlock();
+  sound.click();
+  document.getElementById('ui').classList.remove('menu-open');
+  game.startPlay();
+});
+
 // ui buttons
 document.getElementById('playAgain').addEventListener('click', () => game.restart());
 document.getElementById('gearBtn').addEventListener('click', () => {

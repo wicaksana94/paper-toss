@@ -303,6 +303,89 @@ canvas#scene {
 .hidden {
   display: none;
 }
+
+/* ---------- main menu ---------- */
+/* shown first: the game room stays visible behind a light tint,
+   and the match HUD is hidden until PLAY starts the game */
+.menu {
+  display: none;
+  pointer-events: auto;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 52, 59, 0.18);
+}
+#ui.menu-open .menu {
+  display: flex;
+}
+#ui.menu-open .wind,
+#ui.menu-open .score,
+#ui.menu-open .top-right,
+#ui.menu-open .power,
+#ui.menu-open .hint,
+#ui.menu-open .gear,
+#ui.menu-open .sound {
+  display: none;
+}
+.menu-card {
+  background: #fdf6e6;
+  border-radius: 28px;
+  padding: clamp(22px, 6vw, 32px) clamp(20px, 6vw, 30px);
+  box-shadow: 0 12px 0 rgba(20, 52, 59, 0.35), 0 0 0 6px #fff;
+  width: min(88vw, 340px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.menu-ball {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--ink);
+}
+.menu-title {
+  margin: 0;
+  font-size: clamp(30px, 9vw, 42px);
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.menu-best {
+  background: var(--ink);
+  color: var(--gold);
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: clamp(13px, 3.6vw, 15px);
+  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.menu-best b {
+  color: #fff;
+  font-size: clamp(17px, 4.6vw, 21px);
+}
+.menu-play {
+  margin-top: 0;
+  width: 100%;
+  padding: 15px 28px;
+  font-size: clamp(19px, 5.2vw, 24px);
+}
+.menu-play:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--teal-dark);
+}
+.menu-hint {
+  margin: 0;
+  font-size: clamp(13px, 3.8vw, 15px);
+  font-weight: 700;
+  color: #5a6d6d;
+  white-space: nowrap;
+}
 .panel h2,
 .over h1 {
   margin: 0 0 12px;
