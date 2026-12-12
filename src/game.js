@@ -39,6 +39,11 @@ const WIND_CENTER_PX = 42;
 // This keeps the band true even while the fan slides between sides.
 // The head (cage), not the whole fan group: the group sits on the floor,
 // so anchoring to it put the streaks below the fan head.
+// Rooms: 5 filled dots (level 5) opens the next room theme, and the
+// dots start over in that room. `level` keeps counting up for the bin
+// distance and wind strength; `roomIndex` picks the theme and label.
+const ROOM_NAMES = ['OFFICE', 'BEACH'];
+const roomForLevel = (level) => Math.min(Math.floor(level / 5), ROOM_NAMES.length - 1);
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -68,7 +73,7 @@ function makeBall() {
 }
 
 export class PaperToss {
-  constructor({ scene, camera, bin, fan, binRimY, binOuterR, binInnerR, binFloorY, cupRadius }) {
+    constructor({ scene, camera, bin, fan, binRimY, binOuterR, binInnerR, binFloorY, cupRadius, onRoomChange }) {
     this.scene = scene;
     this.camera = camera;
     this.binObj = bin;
@@ -99,6 +104,8 @@ export class PaperToss {
     this.lives = 3;
     this.best = Number(localStorage.getItem('papertoss-best') || 0);
     this.wind = 0;
+    this.onRoomChange = onRoomChange || null;
+    this.roomIndex = 0;
     this.flyTime = 0;
     this.restTime = 0;
     this.dragging = false;
@@ -115,6 +122,7 @@ export class PaperToss {
       bestVal: document.getElementById('bestVal'),
       lifeVal: document.getElementById('lifeVal'),
       dots: document.getElementById('dots'),
+      levelName: document.querySelector('.level-name'),
       hint: document.getElementById('hint'),
       toast: document.getElementById('toast'),
       power: document.querySelector('.power'),
@@ -798,7 +806,14 @@ export class PaperToss {
       localStorage.setItem('papertoss-best', String(this.best));
     }
     this.level = Math.min(this.level + 1, 24);
-    this.toast('+3');
+    const nextRoom = roomForLevel(this.level);
+    if (nextRoom !== this.roomIndex) {
+      this.roomIndex = nextRoom;
+      if (this.onRoomChange) this.onRoomChange(this.roomIndex);
+      this.toast(`${ROOM_NAMES[this.roomIndex]}!`);
+    } else {
+      this.toast('+3');
+    }
     sound.score();
     this.renderUI();
   }
@@ -844,6 +859,8 @@ export class PaperToss {
     sound.click();
     this.ui.overPanel.classList.add('hidden');
     this.level = 0;
+    this.roomIndex = 0;
+    if (this.onRoomChange) this.onRoomChange(0);
     this.score = 0;
     this.coins = 0;
     this.lives = 3;
@@ -875,9 +892,10 @@ export class PaperToss {
     u.coinVal.textContent = this.coins;
     u.bestVal.textContent = this.best;
     u.lifeVal.textContent = this.lives;
-    const filled = Math.min(this.level, 5);
+    const filled = this.level % 5;
     for (let i = 0; i < u.dots.children.length; i++) {
       u.dots.children[i].classList.toggle('on', i < filled);
     }
+    if (u.levelName) u.levelName.textContent = ROOM_NAMES[this.roomIndex];
   }
 }

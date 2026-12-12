@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { buildRoom } from './room.js';
+import { buildRoom, setRoomTheme, ROOM_THEMES } from './room.js';
 import { PaperToss } from './game.js';
 import { sound } from './sound.js';
 
@@ -58,6 +58,14 @@ fill.position.set(-3, 3, 8);
 scene.add(fill);
 
 const room = buildRoom(scene);
+const applyRoomTheme = (index) => {
+  const t = setRoomTheme(index);
+  const c = new THREE.Color(t.wall);
+  scene.background.copy(c);
+  if (scene.fog) scene.fog.color.copy(c);
+  return t;
+};
+applyRoomTheme(0);
 
 const game = new PaperToss({
   scene,
@@ -71,6 +79,7 @@ const game = new PaperToss({
   binInnerR: room.binInnerR,
   binFloorY: room.binFloorY,
   cupRadius: room.cupRadius,
+  onRoomChange: (index) => applyRoomTheme(index),
 });
 
 // ui buttons

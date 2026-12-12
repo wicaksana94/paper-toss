@@ -5,7 +5,8 @@ const mat = (color, extra = {}) =>
   new THREE.MeshStandardMaterial({ color, roughness: 1, metalness: 0, flatShading: true, ...extra });
 
 function box(w, h, d, color, x = 0, y = 0, z = 0, extra = {}) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color, extra));
+  const { material, ...matExtra } = extra;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material || mat(color, matExtra));
   m.position.set(x, y, z);
   m.castShadow = true;
   m.receiveShadow = true;
@@ -145,26 +146,74 @@ function mergeStatic(root, dynamic) {
   }
 }
 
+// Room themes. Only colours change; geometry, fan, bin and desk stay
+// put, so the wind streak band stays anchored to the fan head.
+// OFFICE is the original warm look. BEACH is the room after 5 dots fill.
+export const ROOM_THEMES = [
+  {
+    name: 'OFFICE',
+    floor: 0xc9a878,
+    wall: 0xe9dfc8,
+    leftWall: 0xd9cbb0,
+    rightWall: 0xd0c1a8,
+    rug: 0x4f9b86,
+    label: 'OFFICE',
+  },
+  {
+    name: 'BEACH',
+    floor: 0xe5cf9e,
+    wall: 0xcfe9e4,
+    leftWall: 0xbfe0d8,
+    rightWall: 0xafd8cf,
+    rug: 0x3aa79b,
+    label: 'BEACH',
+  },
+];
+
+// meshes whose colour belongs to the room theme, restyled by setRoomTheme
+const themeMats = [];
+function themeMat(role, color) {
+  const m = mat(color);
+  themeMats.push({ role, mat: m });
+  return m;
+}
+
+// Switch the room to theme `index` (0 = OFFICE, 1 = BEACH, ...).
+// Only colours of registered materials change.
+export function setRoomTheme(index) {
+  const t = ROOM_THEMES[Math.max(0, Math.min(index, ROOM_THEMES.length - 1))];
+  if (!t) return ROOM_THEMES[0];
+  for (const { role, mat: m } of themeMats) {
+    if (role === 'floor') m.color.setHex(t.floor);
+    else if (role === 'wall') m.color.setHex(t.wall);
+    else if (role === 'leftWall') m.color.setHex(t.leftWall);
+    else if (role === 'rightWall') m.color.setHex(t.rightWall);
+    else if (role === 'rug') m.color.setHex(t.rug);
+  }
+  return t;
+}
+
 export function buildRoom(scene) {
   const root = new THREE.Group();
   scene.add(root);
 
-  const FLOOR = 0xc9a878;
-  const WALL = 0xe9dfc8;
+  const T0 = ROOM_THEMES[0];
+  const FLOOR = T0.floor;
+  const WALL = T0.wall;
 
   // floor
-  const floor = box(18, 0.2, 18, FLOOR, 0, -0.1, 0);
+  const floor = box(18, 0.2, 18, FLOOR, 0, -0.1, 0, { material: themeMat('floor', FLOOR) });
   floor.castShadow = false;
   root.add(floor);
 
   // walls
-  const back = box(16, 5, 0.3, WALL, 0, 2.5, -5.4);
+  const back = box(16, 5, 0.3, WALL, 0, 2.5, -5.4, { material: themeMat('wall', WALL) });
   back.castShadow = false;
   root.add(back);
-  const left = box(0.3, 5, 13, 0xd9cbb0, -6.4, 2.5, 0);
+  const left = box(0.3, 5, 13, 0xd9cbb0, -6.4, 2.5, 0, { material: themeMat('leftWall', 0xd9cbb0) });
   left.castShadow = false;
   root.add(left);
-  const right = box(0.3, 5, 13, 0xd0c1a8, 6.4, 2.5, 0);
+  const right = box(0.3, 5, 13, 0xd0c1a8, 6.4, 2.5, 0, { material: themeMat('rightWall', 0xd0c1a8) });
   right.castShadow = false;
   root.add(right);
 
@@ -307,7 +356,7 @@ export function buildRoom(scene) {
   plant(2.6, -4.5, 0.75);
 
   // rug
-  const rug = box(4.8, 0.04, 3.4, 0x4f9b86, 0, 0.03, 0.05);
+  const rug = box(4.8, 0.04, 3.4, 0x4f9b86, 0, 0.03, 0.05, { material: themeMat('rug', 0x4f9b86) });
   rug.castShadow = false;
   root.add(rug);
 
